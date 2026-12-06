@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitamin Deficiency Screening Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Vitamin Deficiency Screening Tool</h1>
+        <p class="subtitle">Upload a well-lit close-up image of eyes, tongue, skin, or nails for multi-class visual screening.</p>
+
+        <form method="POST" enctype="multipart/form-data" class="upload-box">
+            <div class="file-drop-area">
+                <input type="file" name="file" accept="image/*" required>
+            </div>
+            <button type="submit">Analyze Image</button>
+        </form>
+
+        {% if label %}
+        <div class="result-card">
+            <img src="{{ image_path }}" alt="Uploaded Sample" class="preview-img">
+            <h2>
+                Prediction:
+                <span class="{{ 'warn-text' if is_low_confidence else 'ok-text' }}">{{ label }}</span>
+            </h2>
+            <div class="confidence-pill">Top Confidence: {{ confidence }}%</div>
+            <p class="tip">{{ tip }}</p>
+
+            <div class="prob-section">
+                <h3>Class Probability Breakdown</h3>
+                {% for item in all_probs %}
+                <div class="prob-row">
+                    <div class="prob-header">
+                        <span>{{ item.label }}</span>
+                        <span>{{ item.prob }}%</span>
+                    </div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" data-width="{{ item.prob }}"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <p class="disclaimer">Note: Educational AI screening prototype only—not a medical diagnosis.</p>
+        </div>
+        {% endif %}
+    </div>
+    <script>
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+        });
+    </script>
+</body>
+</html>
