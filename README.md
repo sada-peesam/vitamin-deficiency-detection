@@ -15,10 +15,10 @@ A Deep Learning based web app to detect Vitamin Deficiency from images.
 - TensorFlow / Keras
 
 ## How to Run
-`pip install -r requirements.txt
+pip install -r requirements.txt
 
 python app.py
-`
+
 ## Project Structure
 - app.py - Main application
 - model - Trained Deep Learning model
