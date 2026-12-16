@@ -16,6 +16,7 @@ A Deep Learning based web app to detect Vitamin Deficiency from images.
 
 ## How to Run
 `pip install -r requirements.txt
+
 python app.py
 `
 ## Project Structure
